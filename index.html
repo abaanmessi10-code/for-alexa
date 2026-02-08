@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Alexa ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff6a88, #ff99ac);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  color: white;
+}
+
+.container {
+  text-align: center;
+  padding: 25px;
+  max-width: 520px;
+}
+
+h1 {
+  font-size: 2.2em;
+}
+
+p {
+  font-size: 1.1em;
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 28px;
+  font-size: 1em;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #ff3f7f;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.heart {
+  position: absolute;
+  font-size: 22px;
+  animation: float 6s infinite;
+  opacity: 0.8;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="content">
+  <h1>Hey Alexa ❤️</h1>
+  <p>
+    I made this just for you.  
+    Because some feelings deserve more than just a message.
+  </p>
+  <button onclick="next()">Tap here 💌</button>
+</div>
+
+<script>
+let step = 0;
+
+function next() {
+  const c = document.getElementById("content");
+
+  if (step === 0) {
+    c.innerHTML = `
+      <h1>Alexa ✨</h1>
+      <p>
+        You have this way of making everything feel lighter.  
+        Just being you.
+      </p>
+      <button onclick="next()">Next ❤️</button>
+    `;
+  }
+  else if (step === 1) {
+    c.innerHTML = `
+      <h1>From Abaan 💫</h1>
+      <p>
+        Being with you feels right.  
+        Simple. Comfortable. Real.
+      </p>
+      <button onclick="next()">One last thing 💖</button>
+    `;
+  }
+  else {
+    c.innerHTML = `
+      <h1>Alexa 💘</h1>
+      <p>
+        This Valentine's Day  
+        and every day after…
+      </p>
+      <h2>Will you be my Valentine?</h2>
+      <button onclick="yes()">Yes 💕</button>
+      <button onclick="yes()">Always ❤️</button>
+    `;
+  }
+  step++;
+}
+
+function yes() {
+  document.getElementById("content").innerHTML = `
+    <h1>❤️❤️❤️</h1>
+    <p>
+      You just made Abaan the happiest person alive.
+    </p>
+    <h2>Happy Valentine's Day 💖</h2>
+  `;
+}
+
+// floating hearts
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
